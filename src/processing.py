@@ -2,19 +2,22 @@
 Модуль для обработки данных о банковских операциях.
 """
 
-from typing import List, Dict, Optional
+from typing import List, Dict
 
 
-def filter_by_state(operations: List[Dict], state: str = 'EXECUTED') -> List[Dict]:
+def filter_by_state(
+    operations: List[Dict],
+    state: str = 'EXECUTED'
+) -> List[Dict]:
     """
     Фильтрует список операций по состоянию.
 
     Args:
-        operations (List[Dict]): Список операций (словарей)
-        state (str, optional): Состояние для фильтрации. По умолчанию 'EXECUTED'.
+        operations: Список операций
+        state: Состояние для фильтрации
 
     Returns:
-        List[Dict]: Отфильтрованный список операций
+        Отфильтрованный список операций
     """
     filtered_operations = []
     for operation in operations:
@@ -23,28 +26,33 @@ def filter_by_state(operations: List[Dict], state: str = 'EXECUTED') -> List[Dic
     return filtered_operations
 
 
-def sort_by_date(operations: List[Dict], reverse: bool = True) -> List[Dict]:
+def sort_by_date(
+    operations: List[Dict],
+    reverse: bool = True
+) -> List[Dict]:
     """
     Сортирует список операций по дате.
 
     Args:
-        operations (List[Dict]): Список операций (словарей)
-        reverse (bool, optional): Порядок сортировки. По умолчанию True (убывание).
+        operations: Список операций
+        reverse: Порядок сортировки
 
     Returns:
-        List[Dict]: Отсортированный список операций
+        Отсортированный список операций
     """
     return sorted(operations, key=lambda x: x['date'], reverse=reverse)
 
 
-# Примеры использования для тестирования
 if __name__ == "__main__":
-    # Тестовые данные
     test_operations = [
-        {'id': 41428829, 'state': 'EXECUTED', 'date': '2019-07-03T18:35:29.512364'},
-        {'id': 939719570, 'state': 'EXECUTED', 'date': '2018-06-30T02:08:58.425572'},
-        {'id': 594226727, 'state': 'CANCELED', 'date': '2018-09-12T21:27:25.241689'},
-        {'id': 615064591, 'state': 'CANCELED', 'date': '2018-10-14T08:21:33.419441'}
+        {'id': 41428829, 'state': 'EXECUTED',
+         'date': '2019-07-03T18:35:29.512364'},
+        {'id': 939719570, 'state': 'EXECUTED',
+         'date': '2018-06-30T02:08:58.425572'},
+        {'id': 594226727, 'state': 'CANCELED',
+         'date': '2018-09-12T21:27:25.241689'},
+        {'id': 615064591, 'state': 'CANCELED',
+         'date': '2018-10-14T08:21:33.419441'}
     ]
 
     print("Фильтрация по EXECUTED:")
