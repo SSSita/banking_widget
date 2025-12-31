@@ -1,8 +1,9 @@
 """
-Основной файл для демонстрации работы модуля widget.
+Основной файл для демонстрации работы всех модулей.
 """
 
-from src.widget import mask_account_card, get_date
+from src.processing import filter_by_state, sort_by_date
+from src.widget import get_date, mask_account_card
 
 
 def main():
