@@ -1,4 +1,5 @@
-from .masks import get_mask_card_number, get_mask_account
+from .masks import get_mask_account
+from .masks import get_mask_card_number
 
 
 def mask_account_card(account_info: str) -> str:
@@ -6,18 +7,17 @@ def mask_account_card(account_info: str) -> str:
     Маскирует номер карты или счета в зависимости от типа.
 
     Args:
-        account_info (str): Строка с информацией о карте или счете в формате
-        "Visa Platinum 7000792289606361" или "Счет 73654108430135874305"
+        account_info: Строка с информацией о карте или счете
 
     Returns:
-        str: Строка с замаскированным номером карты или счета
+        Строка с замаскированным номером
     """
-    # Разделяем строку на части
+    if not account_info:  # Добавьте эту проверку
+        return account_info
+
     parts = account_info.split()
 
-    # Определяем тип (карта или счет)
     if "счет" in account_info.lower() or "Счет" in account_info:
-        # Для счета берем последнюю часть как номер счета
         account_number = parts[-1]
         try:
             masked_number = get_mask_account(int(account_number))
@@ -25,7 +25,6 @@ def mask_account_card(account_info: str) -> str:
         except ValueError:
             return account_info
     else:
-        # Для карты берем последнюю часть как номер карты
         card_number = parts[-1]
         try:
             masked_number = get_mask_card_number(int(card_number))
@@ -39,30 +38,23 @@ def get_date(date_string: str) -> str:
     Преобразует дату из формата ISO в формат ДД.ММ.ГГГГ.
 
     Args:
-        date_string (str): Дата в формате "2024-03-11T02:26:18.671407"
+        date_string: Дата в формате ISO
 
     Returns:
-        str: Дата в формате "11.03.2024"
+        Дата в формате ДД.ММ.ГГГГ
     """
-    # Разделяем дату и время
-    date_part = date_string.split('T')[0]
-
-    # Разбиваем на год, месяц и день
-    year, month, day = date_part.split('-')
-
-    # Форматируем в нужный вид
+    date_part = date_string.split("T")[0]
+    year, month, day = date_part.split("-")
     return f"{day}.{month}.{year}"
 
 
-# Примеры использования для тестирования
-if __name__ == "__main__":
-    # Тестирование функции mask_account_card
+if __name__ == "__main__":  # pragma: no cover
     test_cases = [
         "Visa Platinum 7000792289606361",
         "Maestro 1596837868705199",
         "Счет 73654108430135874305",
         "MasterCard 7158300734726758",
-        "Счет 64686473678894779589"
+        "Счет 64686473678894779589",
     ]
 
     for case in test_cases:
@@ -70,7 +62,6 @@ if __name__ == "__main__":
         print(f"Выход: {mask_account_card(case)}")
         print()
 
-    # Тестирование функции get_date
     date_test = "2024-03-11T02:26:18.671407"
     print(f"Дата вход: {date_test}")
     print(f"Дата выход: {get_date(date_test)}")
