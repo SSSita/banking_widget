@@ -1,19 +1,13 @@
-from .masks import get_mask_card_number, get_mask_account
+from .masks import get_mask_account, get_mask_card_number
 
 
 def mask_account_card(account_info: str) -> str:
-    """
-    Маскирует номер карты или счета в зависимости от типа.
+    """Маскирует номер карты или счета в строке."""
+    if not account_info or not account_info.strip():
+        return ""
 
-    Args:
-        account_info (str): Строка с информацией о карте или счете в формате
-        "Visa Platinum 7000792289606361" или "Счет 73654108430135874305"
-
-    Returns:
-        str: Строка с замаскированным номером карты или счета
-    """
-    # Разделяем строку на части
     parts = account_info.split()
+    card_number = parts[-1]
 
     # Определяем тип (карта или счет)
     if "счет" in account_info.lower() or "Счет" in account_info:
