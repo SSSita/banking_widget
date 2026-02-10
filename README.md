@@ -40,3 +40,43 @@ for card_number in card_number_generator(1, 5):
 
 pytest tests/ -v
 pytest --cov=src --cov-report=html
+
+# Banking Widget Project
+
+## 📦 Новый функционал (11.2): Декоратор логирования
+
+### Модуль `src/decorators.py`
+
+Добавлен декоратор `log` для автоматического логирования работы функций.
+
+#### Особенности:
+- Логирует начало и конец выполнения функции
+- Записывает результаты выполнения или информацию об ошибках
+- Поддерживает запись как в файл, так и в консоль
+
+#### Использование:
+```python
+from src.decorators import log
+
+# Логирование в консоль
+@log()
+def my_function(x, y):
+    return x + y
+
+# Логирование в файл
+@log(filename="operations.log")
+def another_function(a, b):
+    return a * b
+
+Формат логов:
+При успешном выполнении: [timestamp] - function_name - ok
+
+При ошибке: [timestamp] - function_name - error: ErrorType. Inputs: args, kwargs
+
+Тестирование
+Добавлены тесты для декоратора в tests/test_decorators.py, покрывающие:
+
+Логирование в консоль
+Логирование в файл
+Обработку ошибок
+Параметризованные тесты

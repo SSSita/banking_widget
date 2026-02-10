@@ -1,9 +1,10 @@
 """Тесты для модуля masks."""
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pytest
+import pytest  # ВАЖНО: добавить этот импорт!
 from src.masks import get_mask_card_number, get_mask_account
 
 
